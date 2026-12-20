@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8JKK8QA2J5.com.LyonApps.waylight"],
+        "components": [
+          { "/": "/waylight/invite/*", "comment": "Waylight friend invites" }
+        ]
+      }
+    ]
+  }
+}
