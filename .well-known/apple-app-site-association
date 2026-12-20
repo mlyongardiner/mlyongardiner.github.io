@@ -4,7 +4,8 @@
       {
         "appIDs": ["8JKK8QA2J5.com.LyonApps.waylight"],
         "components": [
-          { "/": "/waylight/invite/*", "comment": "Waylight friend invites" }
+          { "/": "/waylight/invite", "comment": "A Waylight invite page; the iCloud share is in the # fragment." },
+          { "/": "/waylight/invite/*", "comment": "The same page with a trailing slash or index.html." }
         ]
       }
     ]

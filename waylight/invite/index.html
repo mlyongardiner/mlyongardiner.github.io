@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5OfmcZxV18mtilhiVgfQVxonfBJ4CGPQldyvabx+zTo='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>A Waylight invite</title>
+<meta property="og:title" content="A Waylight invite">
+<meta property="og:description" content="A friend invited you to share passports in Waylight.">
+<style>
+:root{--ground:#0D1626;--raised:#121C30;--brass:#C9A45C;--ivory:#EFE6D2;--muted:#A9A293}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ivory);font:18px/1.6 "Cormorant Garamond",Georgia,"Times New Roman",serif}
+main{max-width:560px;margin:0 auto;padding:48px 24px 72px}
+header{border-bottom:1px solid rgba(201,164,92,.35);padding-bottom:20px;margin-bottom:28px}
+.mark{font:500 13px/1 ui-monospace,"DM Mono",Menlo,monospace;letter-spacing:.22em;color:var(--brass);text-transform:uppercase}
+h1{font-weight:500;font-size:36px;line-height:1.15;margin:10px 0 0}
+p{color:var(--ivory)}
+.muted{color:var(--muted);font-size:16px}
+.button{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px 18px;margin:14px 0;font:600 18px/1.3 "Cormorant Garamond",Georgia,serif}
+.filled{background:var(--brass);color:var(--ground)}
+.outlined{border:1px solid var(--brass);color:var(--brass)}
+[hidden]{display:none}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid rgba(201,164,92,.25);font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<header><div class="mark">Waylight</div><h1>Your friend invited you to share passports in Waylight</h1></header>
+<p>Waylight is a travel passport for iPhone. Your friend's countries can glow on your map beside yours, and you'll see where you've both been.</p>
+<a class="button filled" href="https://apps.apple.com/app/id6849316032">Get Waylight</a>
+<p class="muted">After you set it up, open Waylight: the invite waits under Invites for you, if it came by Messages. Or come back to this message and tap the link again.</p>
+<a id="open" class="button outlined" href="#" hidden>I have Waylight: open the invite</a>
+<p id="broken" class="muted" hidden>This invite link looks incomplete. Ask your friend to send it again.</p>
+<footer>No cookies, analytics or tracking on this page. The invite stays in your browser: the part of the link after # is never sent to this website.</footer>
+</main>
+<script>
+(function () {
+  // The iCloud share link travels in the fragment, which browsers never send to this host.
+  // Only an https://www.icloud.com/share/<token> link is used; anything else is ignored.
+  var share = null;
+  try {
+    var raw = decodeURIComponent(location.hash.slice(1));
+    if (raw.length <= 256 && /^https:\/\/www\.icloud\.com\/share\/[A-Za-z0-9_-]{1,128}\/?$/.test(raw)) share = raw;
+  } catch (e) {}
+  if (share) {
+    var open = document.getElementById("open");
+    open.href = share;
+    open.hidden = false;
+  } else {
+    document.getElementById("broken").hidden = false;
+  }
+})();
+</script>
+</body></html>
