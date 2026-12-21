@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5OfmcZxV18mtilhiVgfQVxonfBJ4CGPQldyvabx+zTo='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o6njoVu7J4Daq4aROVIYhkU0CG3Ojdc3h4e9JnFYJjQ='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>A Waylight invite</title>
 <meta property="og:title" content="A Waylight invite">
@@ -30,6 +30,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid rgba(201,164,92,.25
 <header><div class="mark">Waylight</div><h1>Your friend invited you to share passports in Waylight</h1></header>
 <p>Waylight is a travel passport for iPhone. Your friend's countries can glow on your map beside yours, and you'll see where you've both been.</p>
 <a class="button filled" href="https://apps.apple.com/app/id6849316032">Get Waylight</a>
+<p class="muted">An invite link works for one person.</p>
 <p class="muted">After you set it up, open Waylight: the invite waits under Invites for you, if it came by Messages. Or come back to this message and tap the link again.</p>
 <a id="open" class="button outlined" href="#" hidden>I have Waylight: open the invite</a>
 <p id="broken" class="muted" hidden>This invite link looks incomplete. Ask your friend to send it again.</p>
@@ -38,12 +39,24 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid rgba(201,164,92,.25
 <script>
 (function () {
   // The iCloud share link travels in the fragment, which browsers never send to this host.
-  // Only an https://www.icloud.com/share/<token> link is used; anything else is ignored.
-  var share = null;
-  try {
-    var raw = decodeURIComponent(location.hash.slice(1));
-    if (raw.length <= 256 && /^https:\/\/www\.icloud\.com\/share\/[A-Za-z0-9_-]{1,128}\/?$/.test(raw)) share = raw;
-  } catch (e) {}
+  // Only an https://www.icloud.com/share/... link is used; anything else is ignored. A one-time
+  // link may carry a query and fragment of its own. Waylight applies the same rule.
+  function iCloudShare(fragment) {
+    if (fragment.length > 3072) return null;
+    var raw;
+    try { raw = decodeURIComponent(fragment); } catch (e) { return null; }
+    // Printable ASCII only. The fixed prefix leaves no room for another host, scheme, user or port.
+    if (raw.length > 1024 || !/^[\x21-\x7E]+$/.test(raw)) return null;
+    var parts = /^https:\/\/www\.icloud\.com\/share\/([^?#]+)([?#].*)?$/i.exec(raw);
+    if (!parts) return null;
+    // The path may not climb out of /share/, however its dots and slashes are written.
+    var path;
+    try { path = decodeURIComponent(parts[1].replace(/\/$/, "")); } catch (e) { return null; }
+    if (path.indexOf("\\") >= 0) return null;
+    var climbs = path.split("/").some(function (s) { return s === "" || s === "." || s === ".."; });
+    return climbs ? null : raw;
+  }
+  var share = iCloudShare(location.hash.slice(1));
   if (share) {
     var open = document.getElementById("open");
     open.href = share;
