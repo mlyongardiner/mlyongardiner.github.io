@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9ILr/UNNcxCmxo4qr+aaJbD+oO2EKoqtmIEKTQovoJU='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>A travel map on Waylight</title>
+<meta property="og:title" content="A travel map on Waylight">
+<meta property="og:description" content="See where they've been, on a globe, in Waylight.">
+<style>
+:root{--ground:#0D1626;--raised:#121C30;--brass:#C9A45C;--ivory:#EFE6D2;--muted:#A9A293}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ivory);font:18px/1.6 "Cormorant Garamond",Georgia,"Times New Roman",serif}
+main{max-width:560px;margin:0 auto;padding:48px 24px 72px}
+header{border-bottom:1px solid rgba(201,164,92,.35);padding-bottom:20px;margin-bottom:28px}
+.mark{font:500 13px/1 ui-monospace,"DM Mono",Menlo,monospace;letter-spacing:.22em;color:var(--brass);text-transform:uppercase}
+h1{font-weight:500;font-size:36px;line-height:1.15;margin:10px 0 0}
+p{color:var(--ivory)}
+a{color:var(--brass)}
+.muted{color:var(--muted);font-size:16px}
+.button{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px 18px;margin:14px 0;font:600 18px/1.3 "Cormorant Garamond",Georgia,serif}
+.filled{background:var(--brass);color:var(--ground)}
+.outlined{border:1px solid var(--brass);color:var(--brass)}
+[hidden]{display:none}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid rgba(201,164,92,.25);font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<header><div class="mark">Waylight</div><h1>See where they've been</h1></header>
+<p>Someone shared their travel map with you. Open it in Waylight, a travel passport for iPhone and iPad, to see their countries on your globe and follow along.</p>
+<a id="open" class="button filled" href="#" hidden>Open in Waylight</a>
+<a class="button outlined" href="https://apps.apple.com/app/id6849316032">Get Waylight</a>
+<p class="muted">New to Waylight? Set it up, then come back and tap the link again. Creator pages need Waylight 1.9 or later.</p>
+<p class="muted">Following is free, and they can't see your map.</p>
+<p id="broken" class="muted" hidden>This link looks incomplete. Check it where you found it.</p>
+<footer>No cookies, analytics or tracking on this page. Whose map it is stays in your browser: the part of the link after # is never sent to this website.</footer>
+</main>
+<script>
+(function () {
+  // The handle travels in the fragment, which browsers never send to this website. Only a handle
+  // Waylight itself would accept is used; anything else is ignored.
+  var handle = location.hash.slice(1).toLowerCase();
+  var good = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(handle) && handle.length >= 3 && handle.length <= 30;
+  if (good) {
+    var open = document.getElementById("open");
+    open.href = "waylight://creator/" + handle;
+    open.hidden = false;
+  } else {
+    document.getElementById("broken").hidden = false;
+  }
+})();
+</script>
+</body></html>
