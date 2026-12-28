@@ -2,33 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o6njoVu7J4Daq4aROVIYhkU0CG3Ojdc3h4e9JnFYJjQ='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o6njoVu7J4Daq4aROVIYhkU0CG3Ojdc3h4e9JnFYJjQ='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#060914">
 <meta name="robots" content="noindex">
 <title>A Waylight invite</title>
 <meta property="og:title" content="A Waylight invite">
 <meta property="og:description" content="A friend invited you to share passports or a trip in Waylight.">
 <style>
-:root{--ground:#0D1626;--raised:#121C30;--brass:#C9A45C;--ivory:#EFE6D2;--muted:#A9A293}
+/* Waylight's own look: the globe under a night sky, then the app's navy paper. */
+:root{color-scheme:dark;--paper:#141A3C;--words:#fff;--quiet:rgba(255,255,255,.85);--line:rgba(255,255,255,.16)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ivory);font:18px/1.6 "Cormorant Garamond",Georgia,"Times New Roman",serif}
-main{max-width:560px;margin:0 auto;padding:48px 24px 72px}
-header{border-bottom:1px solid rgba(201,164,92,.35);padding-bottom:20px;margin-bottom:28px}
-.mark{font:500 13px/1 ui-monospace,"DM Mono",Menlo,monospace;letter-spacing:.22em;color:var(--brass);text-transform:uppercase}
-h1{font-weight:500;font-size:36px;line-height:1.15;margin:10px 0 0}
-p{color:var(--ivory)}
-a{color:var(--brass)}
-.muted{color:var(--muted);font-size:16px}
-.button{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px 18px;margin:14px 0;font:600 18px/1.3 "Cormorant Garamond",Georgia,serif}
-.filled{background:var(--brass);color:var(--ground)}
-.outlined{border:1px solid var(--brass);color:var(--brass)}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--words);font:17px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
+.sky{height:clamp(240px,50vh,520px);background:url(globe.jpg) center/auto 100% no-repeat,linear-gradient(#060914,#151C3C)}
+main{position:relative;margin-top:-28px;padding:32px 24px calc(40px + env(safe-area-inset-bottom));background:var(--paper);border-radius:28px 28px 0 0}
+.page{max-width:480px;margin:0 auto}
+.mark{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--quiet)}
+h1{margin:0 0 12px;font-weight:700;font-stretch:125%;font-size:30px;line-height:1.15;text-wrap:balance}
+p{margin:0 0 12px}
+.muted{color:var(--quiet);font-size:15px}
+.muted a{color:inherit}
+.buttons{margin:24px 0}
+.button{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 20px;margin:12px 0;border-radius:28px;font-weight:600;text-align:center;text-decoration:none;transition:transform .2s ease-out}
+.button:active{transform:scale(.97)}
+.button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.filled{background:var(--words);color:var(--paper)}
+.outlined{border:1.5px solid rgba(255,255,255,.55);color:var(--words)}
 [hidden]{display:none}
-footer{margin-top:56px;padding-top:16px;border-top:1px solid rgba(201,164,92,.25);font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--quiet)}
+@media (prefers-reduced-motion:reduce){.button{transition:none}.button:active{transform:none;opacity:.75}}
 </style>
 </head>
-<body><main>
-<header><div class="mark">Waylight</div><h1>Your friend invited you to Waylight</h1></header>
+<body>
+<div class="sky" role="img" aria-label="A globe with visited countries lit up in amber"></div>
+<main><div class="page">
+<header><p class="mark">Waylight</p><h1>Your friend invited you to Waylight</h1></header>
 <p>Waylight is a travel passport for iPhone and iPad. See where you've both been, or stamp one book together for a trip you share.</p>
 <a class="button filled" href="https://apps.apple.com/app/id6849316032">Get Waylight</a>
 <p class="muted">Invited to a trip? <a href="https://apps.apple.com/app/id6849316032">Update to Waylight 1.6 or later</a> first.</p>
@@ -37,7 +47,7 @@ footer{margin-top:56px;padding-top:16px;border-top:1px solid rgba(201,164,92,.25
 <a id="open" class="button outlined" href="#" hidden>I have Waylight: open the invite</a>
 <p id="broken" class="muted" hidden>This invite link looks incomplete. Ask your friend to send it again.</p>
 <footer>No cookies, analytics or tracking on this page. The invite stays in your browser: the part of the link after # is never sent to this website.</footer>
-</main>
+</div></main>
 <script>
 (function () {
   // The iCloud share link travels in the fragment, which browsers never send to this host.
