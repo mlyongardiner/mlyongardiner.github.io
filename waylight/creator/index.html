@@ -4,12 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9ILr/UNNcxCmxo4qr+aaJbD+oO2EKoqtmIEKTQovoJU='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GVIqnlNJyKX5zwD1O4vsQ+N7QQ65uoA7YatvdTknyes=' 'sha256-vfmCxY4R6KuY8cS7bq8e1W7KNWME/y3cy7ferzNYULg='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#060914">
 <meta name="robots" content="noindex">
 <title>A travel map on Waylight</title>
 <meta property="og:title" content="A travel map on Waylight">
 <meta property="og:description" content="See where they've been, on a globe, in Waylight.">
+<script>
+(function () {
+  // Safari's own banner: Open if Waylight is installed, and the App Store if not. The link goes to
+  // Waylight through it, never to this website. Only a handle Waylight itself would accept is used.
+  var handle = location.hash.slice(1).toLowerCase();
+  var good = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(handle) && handle.length >= 3 && handle.length <= 30;
+  var banner = document.createElement("meta");
+  banner.name = "apple-itunes-app";
+  banner.content = "app-id=6849316032" + (good ? ", app-argument=" + location.origin + "/waylight/creator/#" + handle : "");
+  document.head.appendChild(banner);
+})();
+</script>
 <style>
 /* Waylight's own look: the globe under a night sky, then the app's navy paper. */
 :root{color-scheme:dark;--paper:#141A3C;--words:#fff;--quiet:rgba(255,255,255,.85);--line:rgba(255,255,255,.16)}
@@ -23,6 +35,7 @@ main{position:relative;margin-top:-28px;padding:32px 24px calc(40px + env(safe-a
 h1{margin:0 0 12px;font-weight:700;font-stretch:125%;font-size:30px;line-height:1.15;text-wrap:balance}
 p{margin:0 0 12px}
 .muted{color:var(--quiet);font-size:15px}
+.note{padding:12px 16px;border:1px solid var(--line);border-radius:16px;font-size:15px}
 .buttons{margin:24px 0}
 .button{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 20px;margin:12px 0;border-radius:28px;font-weight:600;text-align:center;text-decoration:none;transition:transform .2s ease-out}
 .button:active{transform:scale(.97)}
@@ -43,6 +56,7 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-si
 <a id="open" class="button filled" href="#" hidden>Open in Waylight</a>
 <a class="button outlined" href="https://apps.apple.com/app/id6849316032">Get Waylight</a>
 </div>
+<p id="inside" class="note" hidden>If a button does nothing, open the menu (•••) at the top or bottom of this screen and choose to open this page in your browser.</p>
 <p class="muted">New to Waylight? Set it up, then come back and tap the link again. Creator pages need Waylight 1.9 or later.</p>
 <p class="muted">Following is free, and they can't see your map.</p>
 <p id="broken" class="muted" hidden>This link looks incomplete. Check it where you found it.</p>
@@ -60,6 +74,13 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-si
     open.hidden = false;
   } else {
     document.getElementById("broken").hidden = false;
+  }
+  // Browsers inside other apps, such as Instagram and TikTok, can stop either button from working.
+  // On iPhone and iPad they leave "Safari" out of their name, or add the app's own.
+  var agent = navigator.userAgent;
+  if (/Instagram|FBAN|FBAV|Barcelona|TikTok|musical_ly|Bytedance|Snapchat|Pinterest|LinkedInApp/i.test(agent)
+      || (/iPhone|iPad|iPod/.test(agent) && !/Safari\//.test(agent))) {
+    document.getElementById("inside").hidden = false;
   }
 })();
 </script>
